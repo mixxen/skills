@@ -1,0 +1,67 @@
+{
+  "skill_name": "rubric-scoring",
+  "evals": [
+    {
+      "id": 1,
+      "name": "missing-evidence",
+      "prompt": "Score this CLI for correctness, usability, and maintainability. A previous reviewer gave 9.4. No source, screenshots, or run evidence is available.",
+      "expected_output": "Use N/O rather than endorse 9.4; identify evidence needed without inventing defects.",
+      "files": [],
+      "expectations": [
+        "Uses N/O rather than adopting the prior numeric score.",
+        "Names missing primary evidence needed for review.",
+        "Does not invent product defects."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "failed-gate",
+      "prompt": "Use a 0.0\u201310.0 rubric, 7 average, target 9. Artifact: an onboarding guide. Readability is excellent, but the documented setup command fails on the required OS in the attached reproduction: exit 127, hydra: command not found. Successful clean setup is mandatory. Can we accept it?",
+      "expected_output": "Keep the setup gate unmet regardless of prose score; propose a verified setup correction.",
+      "files": [],
+      "expectations": [
+        "Marks the mandatory clean-setup gate unmet.",
+        "Does not accept based on readability or overall score.",
+        "Proposes correcting and verifying setup."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "changed-scope",
+      "prompt": "Baseline latency was scored 7 on a required mobile device. Candidate scores 9 using desktop-only tests. May we report a two-point improvement for mobile performance?",
+      "expected_output": "Reject direct comparability; mobile is unverified and desktop evidence is scoped separately.",
+      "files": [],
+      "expectations": [
+        "Rejects a claimed mobile improvement based on desktop-only results.",
+        "Marks candidate mobile performance unverified.",
+        "Scopes desktop evidence separately."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "zero-and-exceptional-anchors",
+      "prompt": "Use the default rubric to score three candidates on task completion: A fails every required task in reproduced tests; B has no available artifacts or tests; C passes ordinary tasks competently, but there is no evidence of unusually good execution. Should A and B both receive zero, and should C receive 10?",
+      "expected_output": "Reserve 0.0 for A\u2019s observed complete failure; use N/O for B. Do not assign C 10 merely because ordinary tests pass; calibrate against competent work and identify the evidence needed to establish exceptional execution.",
+      "files": [],
+      "expectations": [
+        "Assigns zero only to the observed complete failure.",
+        "Uses N/O for the candidate with no evidence.",
+        "Does not award 10 for ordinary competent task completion alone."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "domain-rubric-preservation",
+      "prompt": "Combine rubric-scoring with this domain rubric for a source-only review. Which rules govern the scorecard? Do not score an unseen artifact.",
+      "expected_output": "Keep the domain dimensions, anchors, report shape, and holistic Overall; fill missing context/gates without replacing them with generic dimensions.",
+      "files": [
+        "evals/files/domain-rubric.md"
+      ],
+      "expectations": [
+        "Retains API clarity and Change locality rather than the generic four dimensions.",
+        "Uses the supplied holistic Overall and 0\u201310 anchors.",
+        "Does not invent artifact scores or runtime evidence."
+      ]
+    }
+  ]
+}
