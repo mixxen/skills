@@ -7,6 +7,8 @@ A collection of reusable agent skills. Each skill lives in its own folder under 
 | Skill | Purpose |
 |---|---|
 | [UI/UX Reviewer](skills/ui-ux-reviewer/SKILL.md) | Review interfaces with strict, evidence-based 0–10 scores, actionable findings, and before/after comparisons. |
+| [Rubric scoring](skills/rubric-scoring/SKILL.md) | Define evidence-based rubrics, score artifacts, and compare revisions with explicit acceptance gates. |
+| [Council hill climbing](skills/council-hill-climbing/SKILL.md) | Coordinate independent multi-model reviews and bounded improvement rounds toward an agreed quality target. |
 | [Library Reviewer](skills/library-reviewer/SKILL.md) | Evaluate library designs with decimal scores and improve them through repeatable comparisons. |
 | [Encode correction](skills/encode-correction/SKILL.md) | Turn a review correction into an automatic control (better API, import boundary, lint rule or test) instead of another line in AGENTS.md. |
 | [Harvest corrections](skills/harvest-corrections/SKILL.md) | Mine review comments, review findings in commit messages, reverts and rules-file changes for recurring corrections and rank which to turn into checks next. |
@@ -14,6 +16,12 @@ A collection of reusable agent skills. Each skill lives in its own folder under 
 | [Prose audit](skills/prose-audit/SKILL.md) | Shorten agent instructions: delete justifications and over-broad absolutes, settle contradictions, and hand enforceable rules to checks. |
 | [Run and verify](skills/run-and-verify/SKILL.md) | Run the app, drive the changed feature with the project's own tooling, and report evidence instead of trusting tests. |
 | [Statechart](skills/statechart/SKILL.md) | Draw a feature's state machine from the code as Mermaid and compare it with the intent: missing transitions, dead ends, unhandled events. |
+
+## Council reviews and iterative improvement
+
+Use `rubric-scoring` to define or apply a rubric. Use `council-hill-climbing` to coordinate independent reviewers and improvement rounds. Install both folders together, or supply an existing domain rubric such as UI/UX Reviewer or Library Reviewer. The council workflow prefers multiple providers when available and authorized; model access comes from the host client, not these skills.
+
+Review-only requests produce findings. Implementation rounds require implementation scope. Scores remain tied to evidence and required gates; the workflow stops at acceptance, a meaningful blocker, a plateau, or the round budget.
 
 ## Agent correction skills
 
